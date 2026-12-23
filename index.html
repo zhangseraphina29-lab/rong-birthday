@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#08060d" />
+    <meta
+      name="description"
+      content="Nan 为 Rong 做的一棵星尘圣诞树，挂满你们的回忆。握拳聚成树，张开手掌散作星河。"
+    />
+    <title>Happy Birthday, Rong. — from Nan</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2308060d'/%3E%3Cpath d='M32 8c1.4 12.6 6.8 18 19.4 19.4C38.8 28.8 33.4 34.2 32 46.8 30.6 34.2 25.2 28.8 12.6 27.4 25.2 26 30.6 20.6 32 8Z' fill='%23efe2cb'/%3E%3Ccircle cx='47' cy='47' r='4' fill='%23cdb8fb'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-CXWfZ3E9.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BM_LM81o.css">
+  </head>
+  <body>
+    <div class="app" id="app">
+      <div class="site" id="site" inert aria-hidden="true">
+        <div class="ambient" aria-hidden="true">
+          <div class="ambient__glow ambient__glow--one"></div>
+          <div class="ambient__glow ambient__glow--two"></div>
+          <div class="ambient__glow ambient__glow--three"></div>
+          <div class="ambient__vignette"></div>
+        </div>
+
+        <canvas
+          id="scene"
+          class="scene"
+          role="img"
+          aria-label="一棵由星尘组成的圣诞树，树上挂着等待照片的拍立得相框"
+        ></canvas>
+        <div id="photo-stage" class="photo-stage" aria-label="挂在圣诞树上的回忆相框"></div>
+        <div class="grain" aria-hidden="true"></div>
+
+        <header class="topbar">
+          <div class="brand" aria-label="Rong&Nan">
+            <svg class="icon brand__star" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.1c.45 6.2 3.25 9 9.45 9.45-6.2.45-9 3.25-9.45 9.45-.45-6.2-3.25-9-9.45-9.45 6.2-.45 9-3.25 9.45-9.45Z" />
+            </svg>
+            <span id="brand-name">Rong&amp;Nan</span>
+          </div>
+
+          <p class="topbar__note" id="top-note">A BIRTHDAY WRITTEN IN THE STARS</p>
+
+          <div class="topbar__actions">
+            <button
+              class="pill"
+              id="music-toggle"
+              type="button"
+              aria-pressed="false"
+              title="开关背景音乐"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 18V5l11-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="17" cy="16" r="3" />
+              </svg>
+              <span id="music-label">音乐关闭</span>
+            </button>
+
+            <button
+              class="pill"
+              id="gesture-toggle"
+              type="button"
+              aria-pressed="false"
+              title="开启摄像头手势控制"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3.5 8.5h3L7.9 6.2h8.2l1.4 2.3h3A1.5 1.5 0 0 1 22 10v8.5a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5V10a1.5 1.5 0 0 1 1.5-1.5Z" />
+                <circle cx="12" cy="14" r="3.6" />
+              </svg>
+              <span id="gesture-label">开启手势</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="hero-copy" aria-label="圣诞祝福">
+          <p class="hero-copy__date" id="hero-date">DECEMBER 24 · 2026</p>
+          <h1>
+            <span id="hero-line1">Happy Birthday,</span>
+            <em id="hero-line2">Rong.</em>
+          </h1>
+          <p class="hero-copy__note" id="hero-note">MAY YOUR WISHES FIND THEIR STARS.</p>
+          <p class="hero-copy__cn" id="hero-cn">愿所有被珍藏的瞬间，都在今夜发光。</p>
+          <p class="hero-copy__from" id="hero-from">from Nan</p>
+        </section>
+
+        <div class="stage-bottom">
+          <div class="segmented" role="group" aria-label="圣诞树形态">
+            <button
+              class="segmented__btn is-active"
+              id="mode-gather"
+              type="button"
+              data-mode="gather"
+              aria-pressed="true"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3.4c.55 4.5 2.6 6.55 7.1 7.1-4.5.55-6.55 2.6-7.1 7.1-.55-4.5-2.6-6.55-7.1-7.1 4.5-.55 6.55-2.6 7.1-7.1Z" />
+              </svg>
+              <span>聚合</span>
+            </button>
+            <button
+              class="segmented__btn"
+              id="mode-scatter"
+              type="button"
+              data-mode="scatter"
+              aria-pressed="false"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10.5 2.8c.4 3.2 1.9 4.7 5.1 5.1-3.2.4-4.7 1.9-5.1 5.1-.4-3.2-1.9-4.7-5.1-5.1 3.2-.4 4.7-1.9 5.1-5.1Z" />
+                <path d="M18.6 13.1c.25 2 1.15 2.9 3.15 3.15-2 .25-2.9 1.15-3.15 3.15-.25-2-1.15-2.9-3.15-3.15 2-.25 2.9-1.15 3.15-3.15Z" />
+              </svg>
+              <span>散开</span>
+            </button>
+            <span class="segmented__divider" aria-hidden="true"></span>
+            <button
+              class="segmented__btn segmented__btn--add"
+              id="add-photo-btn"
+              type="button"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              <span>添加照片</span>
+            </button>
+          </div>
+
+          <p class="scene-hint">拖动旋转 <span>·</span> 双指缩放</p>
+        </div>
+
+        <div class="stage-status" id="stage-status" role="status" aria-live="polite">
+          <span class="stage-status__dot" aria-hidden="true"></span>
+          <span id="status-en">FORMED</span>
+          <span class="stage-status__slash">/</span>
+          <span id="status-cn">聚合态</span>
+        </div>
+
+        <aside class="gesture-hud" id="gesture-hud" aria-label="手势实时画面" hidden>
+          <div class="gesture-hud__head">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>LIVE GESTURE</span>
+            <button
+              class="gesture-hud__close"
+              id="gesture-hud-close"
+              type="button"
+              aria-label="关闭手势控制"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="gesture-hud__view">
+            <video id="gesture-video" muted playsinline autoplay></video>
+            <canvas id="gesture-overlay" aria-hidden="true"></canvas>
+            <span class="gesture-hud__badge">LOCAL ONLY</span>
+            <span class="gesture-hud__scan" aria-hidden="true"></span>
+          </div>
+
+          <div
+            class="gesture-hud__status"
+            id="gesture-status-wrap"
+            data-state="no-hand"
+            aria-live="polite"
+          >
+            <span class="gesture-hud__status-dot" aria-hidden="true"></span>
+            <span id="gesture-status">举起手，让我看见你</span>
+          </div>
+
+          <div class="gesture-hud__legend" aria-hidden="true">
+            <span><b>✊</b>聚合</span>
+            <span><b>🖐</b>散开</span>
+            <span><b>↔</b>旋转</span>
+          </div>
+          <p class="gesture-hud__privacy">画面仅在本机处理，不会上传。</p>
+        </aside>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <div id="modal-root">
+        <div class="modal" id="album-modal" hidden>
+          <div class="modal__scrim" data-close="album"></div>
+          <section
+            class="panel album-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="album-title"
+          >
+            <header class="panel__head">
+              <div>
+                <p class="eyebrow">
+                  THE MEMORY BOX
+                  <span class="eyebrow__count" id="album-capacity">0 / 40</span>
+                </p>
+                <h2 id="album-title">把回忆挂上树</h2>
+                <p class="panel__desc">
+                  最多可以挂 40 张照片。每个相框都能写一句悄悄话，照片只保存在这台设备的浏览器里。
+                </p>
+              </div>
+              <button class="icon-btn" id="album-close" type="button" aria-label="关闭相册">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
+            </header>
+
+            <div class="album-panel__body">
+              <div class="album-grid" id="album-grid"></div>
+            </div>
+
+            <footer class="album-panel__foot">
+              <p>
+                照片使用浏览器本地存储，不会上传到服务器。下次用同一个浏览器打开时，它们还在树上。
+              </p>
+              <button class="primary-btn" id="album-batch-btn" type="button">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+                <span id="album-batch-label">批量添加照片</span>
+              </button>
+            </footer>
+          </section>
+        </div>
+
+        <div class="modal modal--lightbox" id="lightbox" hidden>
+          <div class="modal__scrim" data-close="lightbox"></div>
+          <section
+            class="panel lightbox-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="lightbox-title"
+          >
+            <div class="lightbox__media">
+              <img id="lightbox-image" alt="" />
+            </div>
+            <div class="lightbox__side">
+              <div class="lightbox__head">
+                <div>
+                  <p class="eyebrow">A LITTLE MEMORY</p>
+                  <h2 id="lightbox-title">这一刻</h2>
+                </div>
+                <button
+                  class="icon-btn"
+                  id="lightbox-close"
+                  type="button"
+                  aria-label="关闭回忆卡片"
+                >
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                  </svg>
+                </button>
+              </div>
+
+              <label class="field-label" for="lightbox-caption">写一句悄悄话</label>
+              <textarea
+                id="lightbox-caption"
+                class="field-textarea"
+                rows="3"
+                maxlength="48"
+                placeholder="例如：海边的那个下午"
+              ></textarea>
+
+              <div class="lightbox__actions">
+                <button class="ghost-btn" id="lightbox-replace" type="button">
+                  替换照片
+                </button>
+                <button class="ghost-btn ghost-btn--danger" id="lightbox-remove" type="button">
+                  移除照片
+                </button>
+              </div>
+
+              <p class="lightbox__note">画面与说明只留在这台设备上。</p>
+            </div>
+          </section>
+        </div>
+
+        <input
+          id="single-file-input"
+          type="file"
+          accept="image/*,.heic,.heif,image/heic,image/heif"
+          hidden
+        />
+        <input
+          id="batch-file-input"
+          type="file"
+          accept="image/*,.heic,.heif,image/heic,image/heif"
+          multiple
+          hidden
+        />
+      </div>
+
+      <section class="intro" id="intro" aria-label="开场">
+        <div class="intro__stars" id="intro-stars" aria-hidden="true"></div>
+
+        <div class="intro__content">
+          <p class="intro__kicker" id="intro-kicker">A LITTLE MAGIC, SEALED FOR YOU</p>
+
+          <button
+            class="envelope"
+            id="open-envelope"
+            type="button"
+            aria-label="打开信封，取出里面的手写信"
+          >
+            <span class="envelope__paper" aria-hidden="true">
+              <span class="envelope__fold envelope__fold--left"></span>
+              <span class="envelope__fold envelope__fold--right"></span>
+              <span class="envelope__fold envelope__fold--bottom"></span>
+              <span class="envelope__note">
+                <span class="envelope__script" id="intro-inside">Happy Birthday,</span>
+                <span class="envelope__to" id="intro-to">Rong · 2026.12.24</span>
+                <span class="envelope__from" id="intro-from">from Nan</span>
+              </span>
+              <span class="envelope__flap"></span>
+              <span class="envelope__seal">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 2.6l2.5 6.3 6.8.5-5.2 4.4 1.6 6.6L12 16.9l-5.7 3.5 1.6-6.6L2.7 9.4l6.8-.5L12 2.6Z"
+                    fill="currentColor"
+                  />
+                </svg>
+              </span>
+            </span>
+          </button>
+
+          <p class="intro__hint">
+            点击火漆印 <span>·</span> <span id="intro-hint">OPEN YOUR LITTLE UNIVERSE</span>
+          </p>
+        </div>
+
+        <article
+          class="letter"
+          id="intro-letter"
+          aria-label="楠楠写给蓉蓉的生日信"
+          aria-hidden="true"
+        >
+          <span class="letter__salutation" id="letter-salutation"></span>
+          <span class="letter__body" id="letter-body"></span>
+          <span class="letter__closing" id="letter-closing"></span>
+          <span class="letter__sign">
+            <span class="letter__name" id="letter-signature"></span>
+            <span class="letter__date" id="letter-date"></span>
+          </span>
+          <button class="letter__continue" id="letter-continue" type="button">
+            <span id="letter-cue">轻触信纸，进入回忆树</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </button>
+        </article>
+
+        <button class="intro__skip" id="skip-intro" type="button">
+          <span>直接进入</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </button>
+      </section>
+    </div>
+
+    <noscript>
+      <div class="fatal">
+        这个页面需要开启 JavaScript 才能打开相册和圣诞树。
+      </div>
+    </noscript>
+
+  </body>
+</html>
