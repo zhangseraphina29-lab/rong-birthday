@@ -14,8 +14,8 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2308060d'/%3E%3Cpath d='M32 8c1.4 12.6 6.8 18 19.4 19.4C38.8 28.8 33.4 34.2 32 46.8 30.6 34.2 25.2 28.8 12.6 27.4 25.2 26 30.6 20.6 32 8Z' fill='%23efe2cb'/%3E%3Ccircle cx='47' cy='47' r='4' fill='%23cdb8fb'/%3E%3C/svg%3E"
     />
-    <script type="module" crossorigin src="./assets/index-C4Z9rtTr.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Vru53J6i.css">
+    <script type="module" crossorigin src="./assets/index-C5HbP3JQ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B1b3ZRO3.css">
   </head>
   <body>
     <div class="app" id="app">
@@ -241,13 +241,33 @@
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
           </button>
-          <figure class="polaroid" role="dialog" aria-modal="true" aria-label="放大的拍立得照片">
-            <div class="polaroid__photo">
-              <img id="lightbox-image" alt="" />
+          <figure class="memory-view" role="dialog" aria-modal="true" aria-label="放大的回忆照片">
+            <div class="memory-view__stack">
+              <div class="memory-frame">
+                <div class="memory-frame__window">
+                  <img id="lightbox-image" alt="" />
+                </div>
+                <img
+                  class="memory-frame__trim"
+                  src="./assets/lace-frame-B4jRU-uh.webp"
+                  width="780"
+                  height="1190"
+                  alt=""
+                  aria-hidden="true"
+                />
+              </div>
+              <p class="memory-view__date" id="lightbox-date"></p>
             </div>
-            <figcaption class="polaroid__caption">
-              <p class="polaroid__date" id="lightbox-date"></p>
-              <p class="polaroid__text" id="lightbox-text"></p>
+            <figcaption class="memory-tag">
+              <img
+                class="memory-tag__paper"
+                src="./assets/hanging-tag-BhA9nOEL.webp"
+                width="328"
+                height="942"
+                alt=""
+                aria-hidden="true"
+              />
+              <span class="memory-tag__text" id="lightbox-text"></span>
             </figcaption>
           </figure>
         </div>
